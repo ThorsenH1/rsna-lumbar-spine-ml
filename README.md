@@ -43,11 +43,11 @@ flowchart LR
     E --> F[Probability blend and RSNA CSV]
 ```
 
-The project uses a pinned [shared training engine](https://github.com/ThorsenH1/medimage-ml-lab) and has a task-specific runner. The published artifact contains source, aggregate benchmark results, and synthetic examples. Dataset files, checkpoints, and individual evaluation predictions stay in local storage.
+The project uses a pinned [shared training engine](https://github.com/ThorsenH1/medimage-ml-lab) and has a task-specific runner. The published artifact contains source, aggregate benchmark results, and synthetic examples. Dataset files, checkpoints, and individual evaluation predictions are not included, because of dataset licences and file size.
 
 ## Reproduce the experiment
 
-Use Python 3.11, PowerShell 7, and a CUDA-capable GPU. The original workstation used an RTX 2080 SUPER with 8 GiB VRAM.
+Use Python 3.11, PowerShell 7, and a CUDA-capable GPU. All reported results were produced on a single NVIDIA RTX 2080 SUPER with 8 GiB VRAM. On Linux or macOS, use `$p = './.venv/bin/python'` instead of the Windows path below; PowerShell 7 (`pwsh`) runs on all three platforms.
 
 ```powershell
 python -m venv .venv
@@ -56,12 +56,12 @@ $p = './.venv/Scripts/python.exe'
 & $p -m pip install -r requirements.txt
 ```
 
-Set the data and pretrained weight locations for your machine. The initial ResNet-18 weight directory uses `hub/checkpoints/resnet18-f37072fd.pth`. The Hugging Face cache uses `refs/main` and `snapshots/<revision>/model.safetensors`. Use the Hugging Face snapshot for `timm/resnet18.a1_in1k`. [Initial ResNet-18 weights](https://download.pytorch.org/models/resnet18-f37072fd.pth)
+Download the dataset from the source linked under [Dataset](#dataset) and extract it to `./data/spine` (or any folder; just change `$data`). Pretrained weights go under `./weights`. The initial ResNet-18 weight directory uses `hub/checkpoints/resnet18-f37072fd.pth`. The Hugging Face cache uses `refs/main` and `snapshots/<revision>/model.safetensors`. Use the Hugging Face snapshot for `timm/resnet18.a1_in1k`. [Initial ResNet-18 weights](https://download.pytorch.org/models/resnet18-f37072fd.pth)
 
 ```powershell
-$data = 'D:/datasets/spine'
-$torchCache = 'D:/models/torch'
-$hf = 'D:/models/huggingface/hub'
+$data = './data/spine'
+$torchCache = './weights/torch'
+$hf = './weights/huggingface/hub'
 pwsh -File scripts/Run-Project.ps1 -Task spine -Python $p -DataRoot $data -InitialWeights $torchCache -WeightRoot $hf
 ```
 
